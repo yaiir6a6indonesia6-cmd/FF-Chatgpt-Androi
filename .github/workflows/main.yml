@@ -33,11 +33,11 @@ jobs:
 
       - name: Build APK
         run: |
-          cd source
-          gradle --no-daemon :app:assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: FF-Chatgpt-debug-APK
-          path: source/app/build/outputs/apk/debug/app-debug.apk
+           PROJECT_DIR=$(find source -type f \( -name settings.gradle -o -name settings.gradle.kts \) -printf '%h\n' | head -n 1)
+          if [ -z "$PROJECT_DIR" ]; then
+   echo "No se encontró el proyecto Gradle"
+        find source -maxdepth 4 -type f | head -100
+          exit 1
+        fi
+          FF-Chatgpt-debug-APK
+          source/app/build/outputs/apk/debug/app-debug.apk
